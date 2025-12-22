@@ -126,46 +126,68 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-emerald-500 selection:text-white">
-      
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800 py-4' : 'bg-transparent py-6'}`}>
+      <nav
+        className={`fixed w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-slate-950/90 backdrop-blur-md border-b border-slate-800 py-4"
+            : "bg-transparent py-6"
+        }`}
+      >
         <div className="container mx-auto px-6 flex justify-between items-center">
-          <div className="text-2xl font-bold text-emerald-400 tracking-tighter cursor-pointer" onClick={() => scrollToSection('home')}>
-            RK<span className="text-slate-100">.</span>
-          </div>
-          
-          <div className="hidden md:flex space-x-8 text-sm font-medium">
-            {['Home', 'About', 'Experience', 'Projects', 'Contact'].map((item) => (
-              <button 
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className={`hover:text-emerald-400 transition-colors ${activeSection === item.toLowerCase() ? 'text-emerald-400' : 'text-slate-400'}`}
-              >
-                {item}
-              </button>
-            ))}
+          <div
+            className="text-2xl font-bold text-emerald-400 tracking-tighter cursor-pointer"
+            onClick={() => scrollToSection("home")}
+          >
+            Roshan Kumbhar<span className="text-slate-100"></span>
           </div>
 
-          <button className="md:hidden text-slate-300" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <div className="hidden md:flex space-x-8 text-sm font-medium">
+            {["Home", "About", "Experience", "Projects", "Contact"].map(
+              (item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className={`hover:text-emerald-400 transition-colors ${
+                    activeSection === item.toLowerCase()
+                      ? "text-emerald-400"
+                      : "text-slate-400"
+                  }`}
+                >
+                  {item}
+                </button>
+              )
+            )}
+          </div>
+
+          <button
+            className="md:hidden text-slate-300"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
         {isMenuOpen && (
           <div className="md:hidden absolute top-full left-0 w-full bg-slate-900 border-b border-slate-800 py-4 px-6 flex flex-col space-y-4 shadow-xl">
-            {['Home', 'About', 'Experience', 'Projects', 'Contact'].map((item) => (
-              <button 
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-left text-slate-300 hover:text-emerald-400 py-2"
-              >
-                {item}
-              </button>
-            ))}
+            {["Home", "About", "Experience", "Projects", "Contact"].map(
+              (item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="text-left text-slate-300 hover:text-emerald-400 py-2"
+                >
+                  {item}
+                </button>
+              )
+            )}
           </div>
         )}
       </nav>
 
-      <section id="home" className="min-h-screen flex items-center pt-20 relative overflow-hidden">
+      <section
+        id="home"
+        className="min-h-screen flex items-center pt-20 relative overflow-hidden"
+      >
         <div className="absolute top-20 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
         <div className="absolute bottom-20 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl -z-10"></div>
 
@@ -182,18 +204,19 @@ const App = () => {
               </span>
             </h1>
             <p className="text-slate-400 text-lg md:text-xl max-w-lg leading-relaxed">
-              Transforming data into intelligence. I build scalable ML models and full-stack applications to solve real-world problems.
+              Transforming data into intelligence. I build scalable ML models
+              and full-stack applications to solve real-world problems.
             </p>
-            
+
             <div className="flex flex-wrap gap-4 pt-4">
-              <button 
-                onClick={() => scrollToSection('projects')}
+              <button
+                onClick={() => scrollToSection("projects")}
                 className="px-8 py-3 bg-transparent border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 rounded-lg transition-all"
               >
                 View Work
               </button>
-              <button 
-                onClick={() => scrollToSection('contact')}
+              <button
+                onClick={() => scrollToSection("contact")}
                 className="px-8 py-3 bg-transparent border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 rounded-lg transition-all"
               >
                 Contact Me
@@ -201,10 +224,36 @@ const App = () => {
             </div>
 
             <div className="flex items-center gap-6 pt-8 text-slate-500">
-              <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hover:text-white transition-colors"><Github size={24} /></a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors"><Linkedin size={24} /></a>
-              <a href={`mailto:${personalInfo.email}`} className="hover:text-emerald-400 transition-colors"><Mail size={24} /></a>
-              <a href={personalInfo.leetcode} target="_blank" rel="noreferrer" className="hover:text-yellow-500 transition-colors flex items-center gap-1 font-bold"><Code size={24} /></a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                <Github size={24} />
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-blue-400 transition-colors"
+              >
+                <Linkedin size={24} />
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="hover:text-emerald-400 transition-colors"
+              >
+                <Mail size={24} />
+              </a>
+              <a
+                href={personalInfo.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-yellow-500 transition-colors flex items-center gap-1 font-bold"
+              >
+                <Code size={24} />
+              </a>
             </div>
           </div>
 
@@ -216,14 +265,37 @@ const App = () => {
                 <div className="w-3 h-3 rounded-full bg-green-500"></div>
               </div>
               <div className="space-y-2 font-mono text-sm">
-                <div className="text-pink-400">class <span className="text-yellow-300">Engineer</span>:</div>
-                <div className="pl-4 text-slate-300">def <span className="text-blue-400">__init__</span>(self):</div>
-                <div className="pl-8 text-slate-400">self.name = <span className="text-green-400">"{personalInfo.name}"</span></div>
-                <div className="pl-8 text-slate-400">self.skills = [<span className="text-green-400">"AI"</span>, <span className="text-green-400">"ML"</span>, <span className="text-green-400">"FullStack"</span>]</div>
-                <div className="pl-8 text-slate-400">self.passion = <span className="text-green-400">"Innovation"</span></div>
-                <br/>
-                <div className="pl-4 text-slate-300">def <span className="text-blue-400">solve_problem</span>(self, data):</div>
-                <div className="pl-8 text-slate-400">return <span className="text-purple-400">Model</span>.predict(data)</div>
+                <div className="text-pink-400">
+                  class <span className="text-yellow-300">Engineer</span>:
+                </div>
+                <div className="pl-4 text-slate-300">
+                  def <span className="text-blue-400">__init__</span>(self):
+                </div>
+                <div className="pl-8 text-slate-400">
+                  self.name ={" "}
+                  <span className="text-green-400">"{personalInfo.name}"</span>
+                </div>
+                <div className="pl-8 text-slate-400">
+                  self.skills = [<span className="text-green-400">"AI"</span>,{" "}
+                  <span className="text-green-400">"ML"</span>,{" "}
+                  <span className="text-green-400">"Data Science"</span>,
+                  <span className="text-green-400">"Python"</span>,
+                  <span className="text-green-400">"Backend"</span>,
+                  <span className="text-green-400">"DSA"</span>]
+                </div>
+                <div className="pl-8 text-slate-400">
+                  self.passion ={" "}
+                  <span className="text-green-400">"Innovation"</span>
+                </div>
+                <br />
+                <div className="pl-4 text-slate-300">
+                  def <span className="text-blue-400">solve_problem</span>(self,
+                  data):
+                </div>
+                <div className="pl-8 text-slate-400">
+                  return <span className="text-purple-400">Model</span>
+                  .predict(data)
+                </div>
               </div>
             </div>
             <div className="absolute inset-0 bg-emerald-500/20 blur-3xl -z-10 rounded-full"></div>
@@ -234,7 +306,6 @@ const App = () => {
       <section id="about" className="py-24 bg-slate-900/50">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-16">
-
             <div className="md:w-1/2">
               <h2 className="text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <span className="text-emerald-400">01.</span> About Me
@@ -243,16 +314,23 @@ const App = () => {
                 {personalInfo.about}
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Currently pursuing my B.E. in CSE (AI & ML) at Lokmanya Tilak College of Engineering. I actively participate in hackathons (Winner of Innovathon 2.0) and have solved over 300+ problems on Leetcode, sharpening my algorithmic thinking.
+                Currently pursuing my B.E. in CSE (AI & ML) at Lokmanya Tilak
+                College of Engineering. I actively participate in hackathons
+                (Winner of Innovathon 2.0) and have solved over 300+ problems on
+                Leetcode, sharpening my algorithmic thinking.
               </p>
-              
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-900 border border-slate-800 rounded-lg">
-                  <h3 className="text-emerald-400 font-bold text-2xl mb-1">15+</h3>
+                  <h3 className="text-emerald-400 font-bold text-2xl mb-1">
+                    15+
+                  </h3>
                   <p className="text-slate-500 text-sm">ML Models Engineered</p>
                 </div>
                 <div className="p-4 bg-slate-900 border border-slate-800 rounded-lg">
-                  <h3 className="text-blue-400 font-bold text-2xl mb-1">300+</h3>
+                  <h3 className="text-blue-400 font-bold text-2xl mb-1">
+                    300+
+                  </h3>
                   <p className="text-slate-500 text-sm">DSA Problems Solved</p>
                 </div>
               </div>
@@ -262,15 +340,18 @@ const App = () => {
               <h2 className="text-3xl font-bold text-white mb-8 flex items-center gap-3">
                 <span className="text-emerald-400">02.</span> Technical Arsenal
               </h2>
-              
+
               <div className="space-y-6">
                 <div>
                   <h3 className="text-slate-200 font-semibold mb-3 flex items-center gap-2">
-                    <Code size={18} className="text-emerald-400"/> Languages
+                    <Code size={18} className="text-emerald-400" /> Languages
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {skills.languages.map(skill => (
-                      <span key={skill} className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-emerald-500/50 transition-colors">
+                    {skills.languages.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-emerald-500/50 transition-colors"
+                      >
                         {skill}
                       </span>
                     ))}
@@ -279,11 +360,15 @@ const App = () => {
 
                 <div>
                   <h3 className="text-slate-200 font-semibold mb-3 flex items-center gap-2">
-                    <Brain size={18} className="text-purple-400"/> ML & Data Science
+                    <Brain size={18} className="text-purple-400" /> ML & Data
+                    Science
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {skills.ml_data.map(skill => (
-                      <span key={skill} className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-purple-500/50 transition-colors">
+                    {skills.ml_data.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-purple-500/50 transition-colors"
+                      >
                         {skill}
                       </span>
                     ))}
@@ -292,11 +377,15 @@ const App = () => {
 
                 <div>
                   <h3 className="text-slate-200 font-semibold mb-3 flex items-center gap-2">
-                    <Globe size={18} className="text-blue-400"/> Frameworks & Tools
+                    <Globe size={18} className="text-blue-400" /> Frameworks &
+                    Tools
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {skills.frameworks.concat(skills.tools).map(skill => (
-                      <span key={skill} className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-blue-500/50 transition-colors">
+                    {skills.frameworks.concat(skills.tools).map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700 hover:border-blue-500/50 transition-colors"
+                      >
                         {skill}
                       </span>
                     ))}
@@ -304,14 +393,13 @@ const App = () => {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
       <section id="experience" className="py-24 relative">
-         <div className="container mx-auto px-6 max-w-4xl">
-           <h2 className="text-3xl font-bold text-white mb-12 flex items-center gap-3">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl font-bold text-white mb-12 flex items-center gap-3">
             <span className="text-emerald-400">03.</span> Experience
           </h2>
 
@@ -319,18 +407,27 @@ const App = () => {
             {experience.map((exp, index) => (
               <div key={index} className="relative md:ml-12 group">
                 <div className="absolute -left-[41px] md:-left-[57px] top-0 w-5 h-5 rounded-full border-4 border-slate-950 bg-emerald-500 group-hover:scale-125 transition-transform"></div>
-                
+
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
                   <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-                    {exp.role} <span className="text-emerald-400">@ {exp.company}</span>
+                    {exp.role}{" "}
+                    <span className="text-emerald-400">@ {exp.company}</span>
                   </h3>
-                  <span className="font-mono text-sm text-slate-500">{exp.period}</span>
+                  <span className="font-mono text-sm text-slate-500">
+                    {exp.period}
+                  </span>
                 </div>
-                
+
                 <ul className="space-y-2">
                   {exp.description.map((point, i) => (
-                    <li key={i} className="flex items-start gap-3 text-slate-400">
-                      <ChevronRight size={16} className="mt-1 text-emerald-500 flex-shrink-0" />
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-slate-400"
+                    >
+                      <ChevronRight
+                        size={16}
+                        className="mt-1 text-emerald-500 flex-shrink-0"
+                      />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -338,7 +435,7 @@ const App = () => {
               </div>
             ))}
           </div>
-         </div>
+        </div>
       </section>
 
       <section id="projects" className="py-24 bg-slate-900/50">
@@ -354,9 +451,9 @@ const App = () => {
           </div>
 
           <div className="mt-12 text-center">
-            <a 
-              href={personalInfo.github} 
-              target="_blank" 
+            <a
+              href={personalInfo.github}
+              target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors font-medium"
             >
@@ -369,13 +466,16 @@ const App = () => {
       <section id="contact" className="py-24 text-center">
         <div className="container mx-auto px-6 max-w-2xl">
           <p className="text-emerald-400 font-mono mb-4">05. What's Next?</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            Get In Touch
+          </h2>
           <p className="text-slate-400 text-lg mb-10">
-            I'm currently looking for new opportunities in AI/ML and Software Engineering. 
-            Whether you have a question or just want to say hi, my inbox is always open!
+            I'm currently looking for new opportunities in AI/ML and Software
+            Engineering. Whether you have a question or just want to say hi, my
+            inbox is always open!
           </p>
-          
-          <a 
+
+          <a
             href={`mailto:${personalInfo.email}`}
             className="inline-flex items-center gap-2 px-8 py-4 bg-transparent border border-emerald-500 text-emerald-400 rounded-lg hover:bg-emerald-500/10 transition-all font-bold tracking-wide"
           >
@@ -384,14 +484,18 @@ const App = () => {
           </a>
 
           <div className="mt-16 pt-8 border-t border-slate-800 flex justify-center gap-8">
-             <div className="flex flex-col items-center gap-2">
-                <Phone size={20} className="text-slate-500" />
-                <span className="text-slate-400 text-sm">{personalInfo.phone}</span>
-             </div>
-             <div className="flex flex-col items-center gap-2">
-                <Mail size={20} className="text-slate-500" />
-                <span className="text-slate-400 text-sm">{personalInfo.email}</span>
-             </div>
+            <div className="flex flex-col items-center gap-2">
+              <Phone size={20} className="text-slate-500" />
+              <span className="text-slate-400 text-sm">
+                {personalInfo.phone}
+              </span>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <Mail size={20} className="text-slate-500" />
+              <span className="text-slate-400 text-sm">
+                {personalInfo.email}
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -399,8 +503,12 @@ const App = () => {
       <footer className="py-6 bg-slate-950 text-center text-slate-600 text-sm">
         <p>Designed & Built by {personalInfo.name}</p>
         <div className="flex justify-center gap-4 mt-2">
-           <a href={personalInfo.linkedin} className="hover:text-emerald-400"><Linkedin size={16}/></a>
-           <a href={personalInfo.github} className="hover:text-emerald-400"><Github size={16}/></a>
+          <a href={personalInfo.linkedin} className="hover:text-emerald-400">
+            <Linkedin size={16} />
+          </a>
+          <a href={personalInfo.github} className="hover:text-emerald-400">
+            <Github size={16} />
+          </a>
         </div>
       </footer>
     </div>
