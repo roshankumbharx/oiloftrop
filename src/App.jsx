@@ -36,10 +36,33 @@ const App = () => {
   };
 
   const skills = {
-    languages: ["Python", "C", "JavaScript", "SQL", "Dart (Flutter)", "HTML/CSS"],
-    frameworks: ["ReactJS", "Tailwind CSS", "FastAPI", "Tkinter", "Langchain"],
-    ml_data: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-Learn", "TensorFlow/Keras"],
-    tools: ["Git & GitHub", "AWS (EC2)", "Docker", "Firebase", "GitHub Actions", "CI/CD"]
+    languages: [
+      "Python",
+      "C",
+      "JavaScript",
+      "SQL",
+      "Dart (Flutter)",
+      "HTML/CSS",
+    ],
+    frameworks: ["ReactJS", "Tailwind CSS", "FastAPI", "Langchain", "Pydantic","Tkinter"],
+    ml_data: [
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn",
+      "Scikit-Learn",
+      "TensorFlow/Keras",
+      "RAG",
+    ],
+    tools: ["SqlAlchemy",
+      "Git & GitHub",
+      "AWS (EC2)",
+      "Docker",
+      "Firebase",
+      "GitHub Actions",
+      "CI/CD",
+      "PostgreSQL"
+    ],
   };
 
   const experience = [
@@ -316,8 +339,8 @@ const App = () => {
               <p className="text-slate-400 leading-relaxed mb-8">
                 Currently pursuing my B.E. in CSE (AI & ML) at Lokmanya Tilak
                 College of Engineering. I actively participate in hackathons
-                (Winner of Innovathon 2.0) and have solved over 300+ problems on
-                Leetcode, sharpening my algorithmic thinking.
+                (Winner of Innovathon 2.0) and have solved over 360+ problems on platforms like
+                Leetcode and GFG, sharpening my algorithmic thinking.
               </p>
 
               <div className="grid grid-cols-2 gap-4">
@@ -329,7 +352,7 @@ const App = () => {
                 </div>
                 <div className="p-4 bg-slate-900 border border-slate-800 rounded-lg">
                   <h3 className="text-blue-400 font-bold text-2xl mb-1">
-                    300+
+                    360+
                   </h3>
                   <p className="text-slate-500 text-sm">DSA Problems Solved</p>
                 </div>
